@@ -14,7 +14,6 @@ import java.util.regex.Pattern;
 
 import org.apache.commons.configuration.SubnodeConfiguration;
 import org.apache.commons.configuration.XMLConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.commons.lang.StringUtils;
 import org.apache.http.NameValuePair;
 import org.apache.http.auth.AuthScope;
@@ -44,6 +43,7 @@ import de.intranda.goobi.plugins.util.Config.DocumentType;
 import de.intranda.goobi.plugins.util.Config.MetadataField;
 import de.intranda.goobi.plugins.util.Config.PersonField;
 import de.sub.goobi.config.ConfigPlugins;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.helper.UghHelper;
 import de.unigoettingen.sub.search.opac.ConfigOpac;
 import de.unigoettingen.sub.search.opac.ConfigOpacCatalogue;
@@ -111,7 +111,7 @@ public class JsonOpacPlugin implements IJsonPlugin {
     public Config getConfig(String templateName) {
 
         XMLConfiguration xmlConfig = ConfigPlugins.getPluginConfig(title);
-        xmlConfig.setExpressionEngine(new XPathExpressionEngine());
+        xmlConfig.setExpressionEngine(new SafeXPathExpressionEngine());
         SubnodeConfiguration myconfig = null;
         try {
             myconfig = xmlConfig.configurationAt("//config[./template='" + templateName + "']");
@@ -125,7 +125,7 @@ public class JsonOpacPlugin implements IJsonPlugin {
     public Config getConfigForOpac() {
 
         XMLConfiguration xmlConfig = ConfigPlugins.getPluginConfig(title);
-        xmlConfig.setExpressionEngine(new XPathExpressionEngine());
+        xmlConfig.setExpressionEngine(new SafeXPathExpressionEngine());
         SubnodeConfiguration myconfig = null;
         try {
             myconfig = xmlConfig.configurationAt("//config[workflow='" + workflowTitle + "'][@name='" + opacName + "']");
@@ -724,7 +724,7 @@ public class JsonOpacPlugin implements IJsonPlugin {
     public List<ConfigOpacCatalogue> getOpacConfiguration(String workflowName, String title) {
         List<ConfigOpacCatalogue> answer = new ArrayList<>();
         XMLConfiguration xmlConfig = ConfigPlugins.getPluginConfig(getTitle());
-        xmlConfig.setExpressionEngine(new XPathExpressionEngine());
+        xmlConfig.setExpressionEngine(new SafeXPathExpressionEngine());
         String xpath = "";
         String[] names = null;
 
